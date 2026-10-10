@@ -1,4 +1,7 @@
 %% regression function
+% function to compare between variable x and y using linear regression
+% analysis
+
 function regressionplot(ax, x, y, varName, alpha, ms, lw, fs, mType, mColor)
 
 % Fit linear model
@@ -48,18 +51,19 @@ intercept_p = mdl.Coefficients{"(Intercept)","pValue"};
 RMSE = mdl.RMSE;
 [r, r_p] = corr(x, y);
 
-% Strings with conditional p formatting
+% Strings with conditional p formatting (for float w/ 2 decimal places use
+% %.2f, for scientific notation with 1 decimal place use %.1E
 r_str = sprintf('r = %.2f%s', r, ternary(r_p<alpha,'*',sprintf('')));
-rmse_str = sprintf('RMSE = %.2f', RMSE);
+rmse_str = sprintf('RMSE = %.1E', RMSE);
 if intercept > 1
     sign = "+";
 elseif intercept < 1
     sign = "-";
 end
 
-slope_str = sprintf('%.2f%s', slope, ternary(slope_p<alpha,'*',sprintf('')));
-intercept_str = sprintf('%.2f%s', abs(intercept), ternary(intercept_p<alpha,'*',sprintf('')));
-eq_str = sprintf('y = %s x %s %s', slope_str, sign, intercept_str);
+slope_str = sprintf('%.1E%s', slope, ternary(slope_p<alpha,'*',sprintf('')));
+intercept_str = sprintf('%.1E%s', abs(intercept), ternary(intercept_p<alpha,'*',sprintf('')));
+eq_str = sprintf('y = %s (x) %s %s', slope_str, sign, intercept_str);
 
 xpos = lims(1) + 0.15*dataRange;
 ypos = lims(2) - 0.07*dataRange;
@@ -67,7 +71,7 @@ yoff = 0.08*dataRange;
 
 text(ax, xpos, ypos, r_str, 'FontSize', fs-2, 'FontWeight','normal');
 text(ax, xpos, ypos - yoff, eq_str, 'FontSize', fs-2, 'FontWeight', 'normal');
-% text(ax, xpos, ypos - 2*yoff, rmse_str, 'FontSize', fs-2, 'FontWeight', 'normal');
+text(ax, xpos, ypos - 2*yoff, rmse_str, 'FontSize', fs-2, 'FontWeight', 'normal');
 
 
 % Clean variable name
