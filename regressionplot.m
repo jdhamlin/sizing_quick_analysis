@@ -1,8 +1,19 @@
 %% regression function
 % function to compare between variable x and y using linear regression
 % analysis
+% ax - axis handle
+% x, y - data array (double)
+% varName - variable name (string)
+% alpha - confidence level as a fraction (double)
+% ms - figure marker size
+% fs - figure font size
+% mType - marker type
+% mColor - marker color
+% xVar - independent variable
+% yVar - dependent variable
 
-function regressionplot(ax, x, y, varName, alpha, ms, lw, fs, mType, mColor)
+function regressionplot(ax, x, y, varName, alpha, ms, lw, fs, mType, ...
+    mColor, xVar, yVar)
 
 % Fit linear model
 mdl = fitlm(x, y);
@@ -52,17 +63,17 @@ RMSE = mdl.RMSE;
 [r, r_p] = corr(x, y);
 
 % Strings with conditional p formatting (for float w/ 2 decimal places use
-% %.2f, for scientific notation with 1 decimal place use %.1E
+% %.2f, for scientific notation with 1 decimal place use %.1E)
 r_str = sprintf('r = %.2f%s', r, ternary(r_p<alpha,'*',sprintf('')));
-rmse_str = sprintf('RMSE = %.1E', RMSE);
+rmse_str = sprintf('RMSE = %.2f', RMSE);
 if intercept > 1
     sign = "+";
 elseif intercept < 1
     sign = "-";
 end
 
-slope_str = sprintf('%.1E%s', slope, ternary(slope_p<alpha,'*',sprintf('')));
-intercept_str = sprintf('%.1E%s', abs(intercept), ternary(intercept_p<alpha,'*',sprintf('')));
+slope_str = sprintf('%.2f%s', slope, ternary(slope_p<alpha,'*',sprintf('')));
+intercept_str = sprintf('%.2f%s', abs(intercept), ternary(intercept_p<alpha,'*',sprintf('')));
 eq_str = sprintf('y = %s (x) %s %s', slope_str, sign, intercept_str);
 
 xpos = lims(1) + 0.15*dataRange;
@@ -80,8 +91,8 @@ cleanVar = strrep(varName,'_',' ');
 % Labels
 title(ax, '');
 
-xlabel(ax, sprintf('SMPS-APS: %s', cleanVar));
-ylabel(ax, sprintf('SM-OPS: %s', cleanVar));
+xlabel(ax, sprintf('%s: %s', xVar, cleanVar));
+ylabel(ax, sprintf('%s: %s', yVar, cleanVar));
 
 leg = legend(ax); 
 leg.Location = 'southeast';
