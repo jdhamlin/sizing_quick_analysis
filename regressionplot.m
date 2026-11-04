@@ -1,4 +1,6 @@
 %% regression function
+% regressionplot(ax, x, y, varName, alpha, ms, lw, fs, mType, ...
+% mColor, xVar, yVar)
 % function to compare between variable x and y using linear regression
 % analysis
 % ax - axis handle
