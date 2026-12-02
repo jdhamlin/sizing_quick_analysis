@@ -1,6 +1,8 @@
 %% sm_800_export.m
 % Purpose: Extract variables from inverted Spider-MAGIC .txt files
 % Author: Justin Hamlin
+% [Dp, dNdlog10Dp, scanNo, N, Dg, version, T, RH, V1, ion_ratio, ...
+% last_update, numScans, t, wick_sat] = sm_800_export(file)
 
 function [Dp, dNdlog10Dp, scanNo, N, Dg, version, T, RH, V1, ion_ratio, ...
     last_update, numScans, t, wick_sat] = sm_800_export(file)

@@ -2,6 +2,8 @@
 % Purpose: Extract variables from row exported dW/dlogDp data from TSI
 % Model 3321 Aerodynamic Particle Sizer
 % Author: Justin Hamlin
+% [Dp, dNdlog10Dp, numScans, scanNo, N, Dg, sigma_g, t, last_update] = ...
+% aps_3321_export(file)
 
 function [Dp, dNdlog10Dp, numScans, scanNo, N, Dg, sigma_g, t, last_update] = ...
     aps_3321_export(file)

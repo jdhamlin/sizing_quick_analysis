@@ -3,6 +3,8 @@
 % exported data from AIM Version 11.3.0. 
 % Author: Justin Hamlin
 % Date: 20240908
+% function [Dp, dNdlog10Dp, numScans, scanNo, N, Dg, RH_a, T_a, T_sh, t, ...
+% last_update] = smps_3938_export(file)
 
 %%% Notes:
     % T_a will only report values when data is collected with TSI RHT probe

@@ -3,6 +3,8 @@
 % Model 3330 Optical Particle Sizer
 % Author: Justin Hamlin
 % Date: 20240906
+% [Dp, dNdlog10Dp, numScans, scanNo, N, Dg, T, t, last_update, mode] = ...
+%     ops_3330_export(file)
 
 function [Dp, dNdlog10Dp, numScans, scanNo, N, Dg, T, t, last_update, mode] = ...
     ops_3330_export(file)
