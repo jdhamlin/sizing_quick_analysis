@@ -32,9 +32,9 @@ if D(1) < 1
 else
 end
 
-idx_nucleation = D < 20;
-idx_aitken = D >= 20   & D < 100;
-idx_accumulation = D >= 100  & D < 1000;
+idx_nucleation = D < 25;
+idx_aitken = D >= 20 & D < 100;
+idx_accumulation = D >= 100 & D < 1000;
 idx_submicron = D < 1000;
 idx_supermicron = D >= 1000;
 
@@ -54,16 +54,18 @@ sigma_g = zeros(num_samples, 1);
 for i = 1:num_samples
     current_dN = dN(i, :);
     N(i, 1) = trapz(log10(D), current_dN);
-    % smooth data over time scale
-    smoothed_dN = smoothdata(current_dN, 1, 'movmean', 21);
 
     % smooth data over size scale
-    smoothed_dN = smoothdata(smoothed_dN, 2, 'movmean', 4);
+    smoothed_dN = smoothdata(current_dN, 2, 'movmean', 4);
 
     % calculate mode diameter
-    [~, iMax] = max(smoothed_dN);
-    mode_D(i, 1) = D(iMax);
-
+    [bin, iMax] = max(smoothed_dN);
+    if isnan(bin)
+        mode_D(i, 1) = NaN;
+    else
+        mode_D(i, 1) = D(iMax);
+    end 
+    
     % calculate geometric mean diameter, geometric standard deviation
     logDp = log10(D);
     logDg = sum(current_dN .* logDp) / sum(current_dN);
